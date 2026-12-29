@@ -89,3 +89,29 @@ You can add your own custom patterns via `settings.json` by using Regex patterns
 - `start`: Regex matching the opening marker. Use `(?P<label>...)` to capture a label shown when folded.
 - `end`: Regex matching the closing marker.
 - `include_defaults`: When `true` (default), your patterns are added alongside the built-in ones. Set `false` to use only your custom patterns.
+
+### Example for PHP imports
+
+This custom Regex pattern allows folding of PHP imports.
+
+```jsonc
+{
+  "lsp": {
+    "custom-code-folding": {
+      "initialization_options": {
+        // Set false to disable built-in patterns
+        "include_defaults": true,
+
+        // Additional patterns (appended to defaults)
+        "patterns": [
+          {
+            "name": "PHP Imports",
+            "start": "^\\s*(?:use\\s+(?:function\\s+|const\\s+)?[^;]+;\\s*)+",
+            "end": "^\\s*(?!use\\s+(?:function\\s+|const\\s+)?)[^\\s]"
+          }
+        ]
+      }
+    }
+  }
+}
+```
